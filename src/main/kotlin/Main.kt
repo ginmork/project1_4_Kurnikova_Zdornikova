@@ -25,12 +25,12 @@ fun main(args: Array<String>) {
             return
         }
 
-        else -> {}
+        else -> 0.0
     }
 
     if (result.toString().endsWith(".0")) {
-        println("Ответ: ${result.toString().toInt()}")
-    }
+        println("Ответ: ${result.toInt()}")
+    } else {
     println("Ответ: $result")
-
+    }
 }
