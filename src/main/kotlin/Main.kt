@@ -1,34 +1,36 @@
 fun main(args: Array<String>) {
     println("Введите 1 число, 2 число и оператор (+, -, *, / ): ")
-    var num1 = readln()
-    var num2 = readln()
+    var num1 = readln().toDouble()
+    var num2 = readln().toDouble()
     var oper = readln()
 
-    if (num1 == null || num2 == null){
+    if (num1 == null || num2 == null) {
         println("Введено некоррктное значение")
         return
     }
 
-    if (oper != "+" || oper != "-" || oper != "*" ||oper!= "/") {
+    if (oper != "+" && oper != "-" && oper != "*" && oper != "/") {
         println("Введено некоррктное значение")
         return
     }
 
-    var result = 0.0
-
-        when (oper) {
-        "+" -> num1.toDouble() + num2.toDouble()
-        "-" -> num1.toDouble() - num2.toDouble()
-        "*" -> num1.toDouble() * num2.toDouble()
-        "/" ->  if (num2.toDouble() != 0.0) {
-            num1.toDouble() / num2.toDouble()
+    val result = when (oper) {
+        "+" -> num1 + num2
+        "-" -> num1 - num2
+        "*" -> num1 * num2
+        "/" -> if (num2 != 0.0) {
+         num1 / num2
         } else {
             println("Делить на ноль нельзя")
             return
         }
 
+        else -> {}
     }
 
-    println("Ht $result")
+    if (result.toString().endsWith(".0")) {
+        println("Ответ: ${result.toString().toInt()}")
+    }
+    println("Ответ: $result")
 
 }
